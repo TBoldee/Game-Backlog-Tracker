@@ -1,6 +1,7 @@
 package gamebacklog
 
 import gamebacklog.model.DuplicateGameException
+import gamebacklog.model.DuplicatePlaythroughException
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
@@ -15,6 +16,13 @@ fun Application.installStatusPages() {
             call.respond(
                 HttpStatusCode.Conflict,
                 cause.message ?: "Game already exists"
+            )
+        }
+
+        exception<DuplicatePlaythroughException> { call, cause ->
+            call.respond(
+                HttpStatusCode.Conflict,
+                cause.message ?: "Playthrough already in progress for game"
             )
         }
 

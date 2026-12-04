@@ -104,7 +104,9 @@ class StatisticsService (
         val allGames = gameRepository.getAllGames()
         val gamesById = allGames.associateBy { it.id }
 
-        return allPlaythroughs.groupingBy { it.gameId }
+        return allPlaythroughs
+            .filter { it.status != PlaythroughStatus.ABORTED }
+            .groupingBy { it.gameId }
             .eachCount()
             .toList()
             .sortedByDescending { (_, count) -> count }
